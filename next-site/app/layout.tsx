@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Archivo, Fraunces } from 'next/font/google';
 import './globals.css';
+import { SITE_URL } from '@/lib/config';
 
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 const fraunces = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-fraunces', display: 'swap' });
@@ -9,7 +10,7 @@ const description =
   'Re-elect Rt. Hon. Benjamin Okezie Kalu, Deputy Speaker, for Bende Federal Constituency. 214+ projects across all 13 wards: roads, bridges, classrooms, solar power, water and health. Bende Continuity 2027.';
 
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  metadataBase: new URL(SITE_URL),
   title: 'Benjamin Kalu for House of Representatives · Bende Continuity 2027',
   description,
   openGraph: {

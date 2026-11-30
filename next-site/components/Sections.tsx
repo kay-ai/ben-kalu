@@ -1,8 +1,8 @@
 /* Server-rendered sections: no client JavaScript needed. */
 import Image from 'next/image';
-import { ArrowUpRight, Download } from './icons';
+import { ArrowUpRight, Download, InstagramIcon } from './icons';
 import { N_AWAITING, N_ONGOING } from '@/lib/data';
-import { YOUTUBE_ID, electionShort } from '@/lib/config';
+import { INSTAGRAM_URL, YOUTUBE_ID, electionShort } from '@/lib/config';
 
 const UNDER_WAY = [
   ['A 2 × 7.5 MVA electricity substation in Bende Town', 'A 33/11 kV injection substation with a feeder extension to Ozuitem, to steady power for homes and businesses.', 'Bende · Ozuitem'],
@@ -236,6 +236,9 @@ export function Footer() {
               <li><a className="link" href="#posters">Download posters</a></li>
               <li><a className="link" href="#vote">How to vote</a></li>
               <li><a className="link" href="https://inecnigeria.org/" target="_blank" rel="noopener">INEC</a></li>
+              {INSTAGRAM_URL && (
+                <li><a className="link link--ig" href={INSTAGRAM_URL} target="_blank" rel="noopener"><InstagramIcon />Follow on Instagram</a></li>
+              )}
             </ul>
           </div>
         </div>

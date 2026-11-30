@@ -48,9 +48,9 @@ export default function Nav() {
     <>
       <header className={`nav${solid ? ' is-solid' : ''}${hidden ? ' is-hidden' : ''}`} id="nav">
         <div className="wrap nav__in">
-          <a className="brand" href="#top" aria-label="Benjamin Kalu, back to top">
+          <a className="brand" href="#top" aria-label="Rt. Hon Benjamin Kalu, back to top">
             <Image className="brand__mark" src="/assets/img/brand-mark.webp" alt="" width={80} height={80} priority />
-            <span>Benjamin Kalu<small>Bende Continuity 2027</small></span>
+            <span>RT. HON BENJAMIN KALU<small>Bende Continuity 2027</small></span>
           </a>
           <nav aria-label="Main">
             <ul className="nav__links">

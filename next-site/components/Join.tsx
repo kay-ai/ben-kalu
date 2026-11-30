@@ -5,7 +5,27 @@ import { useShare } from './useShare';
 import { WARDS } from '@/lib/data';
 
 const ROLES = ['Voter', 'Volunteer', 'Mobiliser', 'Polling agent', 'Donor'];
-const MAX_PHOTO = 20 * 1024 * 1024;
+const MAX_PHOTO = 20 * 1024 * 1024; // what people may pick
+const SEND_LIMIT = 4 * 1024 * 1024;   // what the server accepts
+
+/** Phone photos are often 5 to 15 MB. Shrink anything large to a 1600 px JPEG before sending. */
+async function shrinkPhoto(file: File): Promise<File> {
+  if (file.size <= 1.5 * 1024 * 1024 || file.type === 'image/gif') return file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    bmp.close();
+    const blob = await new Promise<Blob | null>(res => canvas.toBlob(res, 'image/jpeg', 0.85));
+    if (!blob) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+  } catch {
+    return file;
+  }
+}
 
 export default function Join() {
   const { pageUrl, links } = useShare();
@@ -22,7 +42,7 @@ export default function Join() {
     if (navigator.clipboard) navigator.clipboard.writeText(pageUrl).then(ok, ok); else ok();
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const required = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]'));
@@ -39,9 +59,16 @@ export default function Join() {
     const pic = (form.elements.namedItem('picture') as HTMLInputElement).files?.[0];
     if (pic && pic.size > MAX_PHOTO) { setMsg({ text: 'That photo is larger than 20 MB. Please choose a smaller one.', ok: false }); return; }
 
+    setBusy(true); setMsg({ text: 'Sending…', ok: true }); setProgress(0);
+    const data = new FormData(form);
+    if (pic && pic.size > 0) {
+      const small = await shrinkPhoto(pic);
+      if (small.size > SEND_LIMIT) { setBusy(false); setProgress(null); setMsg({ text: 'That photo is too large. Please choose a smaller one.', ok: false }); return; }
+      data.set('picture', small, small.name);
+    }
+
     // XMLHttpRequest rather than fetch, for upload progress on slow connections
     const xhr = new XMLHttpRequest();
-    setBusy(true); setMsg({ text: 'Sending…', ok: true }); setProgress(0);
     xhr.upload.onprogress = ev => { if (ev.lengthComputable) setProgress(Math.round((ev.loaded / ev.total) * 100)); };
     xhr.onload = () => {
       setBusy(false); setProgress(null);
@@ -52,7 +79,7 @@ export default function Join() {
     };
     xhr.onerror = () => { setBusy(false); setProgress(null); setMsg({ text: 'We could not reach the server. Check your connection and try again.', ok: false }); };
     xhr.open('POST', '/api/join');
-    xhr.send(new FormData(form));
+    xhr.send(data);
   }
 
   return (

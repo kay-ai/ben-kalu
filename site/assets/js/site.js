@@ -2,14 +2,24 @@
 (function () {
   'use strict';
 
-  /* ---------------- CONFIG: edit these two values ---------------- */
+  /* ---------------- CONFIG: edit these values ---------------- */
   var CONFIG = {
     // INEC's revised timetable (Feb 2026) sets the National Assembly election for Saturday 16 January 2027.
     // Polls open 8:30 WAT. Change this one value if INEC moves the date.
     election: '2027-01-16T08:30:00+01:00',
     // YouTube ID of an official campaign video. Leave empty to hide the video block.
-    youtubeId: ''
+    youtubeId: '',
+    // Full address of the official Instagram account, e.g. 'https://www.instagram.com/handle/'. Leave empty to hide the link.
+    instagram: ''
   };
+
+  /* ---------------- Instagram link (shown only once an address is set) ---------------- */
+  if (CONFIG.instagram) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-instagram]'), function (li) {
+      li.querySelector('a').href = CONFIG.instagram;
+      li.hidden = false;
+    });
+  }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -298,7 +308,7 @@
 
   /* ---------------- Share ---------------- */
   // Set SITE_URL once the site has its public address; until then the current page address is shared.
-  var SITE_URL = '';
+  var SITE_URL = 'https://www.votebenkalu.com/';
   var pageUrl = SITE_URL || location.href.split('#')[0];
   var shareText = 'Bende Continuity 2027: 214+ projects across all 13 wards. Re-elect Rt. Hon. Benjamin Kalu for House of Reps. Maka Odinma Bende.';
   var links = {

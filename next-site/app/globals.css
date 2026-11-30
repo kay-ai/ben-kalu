@@ -579,3 +579,10 @@ body.menu-open .nav{color:var(--cream)}
 /* ---------- Next.js: 2D ward bars when WebGL is unavailable ---------- */
 .stage--flat{aspect-ratio:auto}
 .stage__bars{display:grid;gap:8px}
+
+/* Instagram link in the footer */
+.link--ig{display:inline-flex;align-items:center;gap:8px}
+
+/* Logo name stays on one line */
+.brand>span{white-space:nowrap}
+@media (max-width:420px){.brand{font-size:13px;gap:10px}.brand small{font-size:10px}}

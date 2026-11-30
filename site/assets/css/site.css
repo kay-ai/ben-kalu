@@ -576,3 +576,10 @@ body.menu-open .nav{color:var(--cream)}
 .proof .stat{border-left-color:rgba(251,241,214,.2)}
 .proof .stat__num{color:var(--gold)}
 .proof .stat__sub{color:rgba(251,241,214,.74)}
+
+/* Instagram link in the footer */
+.link--ig{display:inline-flex;align-items:center;gap:8px}
+
+/* Logo name stays on one line */
+.brand>span{white-space:nowrap}
+@media (max-width:420px){.brand{font-size:13px;gap:10px}.brand small{font-size:10px}}

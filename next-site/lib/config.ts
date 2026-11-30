@@ -7,9 +7,11 @@ export const ELECTION_ISO = '2027-01-16T08:30:00+01:00';
 /** YouTube ID of an official campaign video. Leave empty to hide the video block. */
 export const YOUTUBE_ID = '';
 
-/** The site's public address, for share links. Set NEXT_PUBLIC_SITE_URL in .env.local once the domain is known;
- *  until then the address the page was opened at is shared. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? '';
+/** Full address of the official Instagram account, e.g. 'https://www.instagram.com/handle/'. Leave empty to hide the link. */
+export const INSTAGRAM_URL = '';
+
+/** The site's public address, for share links and social previews. NEXT_PUBLIC_SITE_URL overrides it. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.votebenkalu.com';
 
 export const SHARE_TEXT =
   'Bende Continuity 2027: 214+ projects across all 13 wards. Re-elect Rt. Hon. Benjamin Kalu for House of Reps. Maka Odinma Bende.';
