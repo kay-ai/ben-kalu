@@ -1,0 +1,10 @@
+# Keep volunteer submissions private: block direct access to the data file and listings.
+<Files "feedbacks.json">
+  Require all denied
+</Files>
+Options -Indexes
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|png|css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

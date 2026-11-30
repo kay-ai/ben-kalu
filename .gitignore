@@ -1,0 +1,12 @@
+# Only the two website versions live in this repository.
+# The raw campaign materials in this folder (PDFs, posters, Word files, the old prototype) stay local.
+/*
+!/.gitignore
+!/README.md
+!/site/
+!/next-site/
+
+# Volunteer sign-ups and their photos are personal data: never commit them.
+/site/feedbacks.json
+/site/uploads/*
+!/site/uploads/.htaccess
