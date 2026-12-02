@@ -8,7 +8,7 @@ export default function MobileBar() {
   const [on, setOn] = useState(false);
   useEffect(() => {
     const onScroll = () => {
-      const hero = document.querySelector<HTMLElement>('.hero');
+      const hero = document.querySelector<HTMLElement>('.hero, .phead');
       const join = document.getElementById('join');
       const hh = hero ? hero.offsetHeight - 80 : 400;
       const jr = join?.getBoundingClientRect();
@@ -21,7 +21,7 @@ export default function MobileBar() {
   return (
     <div className={`mbar${on ? ' is-on' : ''}`} aria-hidden="true">
       <p><b>Vote APC</b>{t ? t.d : '--'} days to go</p>
-      <a className="btn btn--sm" href="#join" tabIndex={-1}>Join the campaign</a>
+      <a className="btn btn--sm" href="/#join" tabIndex={-1}>Join the campaign</a>
     </div>
   );
 }

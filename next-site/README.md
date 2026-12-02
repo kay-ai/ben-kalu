@@ -18,6 +18,8 @@ Set `PORT` (or pass `-- -p 3100`) if port 3000 is taken.
 | --- | --- |
 | Election date and time (drives the countdown and every printed date) | `ELECTION_ISO` in `lib/config.ts` |
 | Campaign video (hidden while empty) | `YOUTUBE_ID` in `lib/config.ts` |
+| Documentary films (Google Drive file ids, titles, cover photos) | `FILMS` in `lib/gallery.ts` |
+| Project photos: type, ward and description of each | `data/gallery.json` (files in `public/assets/img/gallery/`) |
 | Public address for share links and social previews | `NEXT_PUBLIC_SITE_URL` in `.env.local` |
 | Where volunteer sign-ups are stored | `JOIN_STORAGE_DIR` env var (default `./storage`) |
 | Projects and ward photos | `data/projects.json`, `data/ward-photos.json` |
@@ -29,6 +31,8 @@ Set `PORT` (or pass `-- -p 3100`) if port 3000 is taken.
 - `components/WardStage.tsx`: the 3D ward columns; shows 2D bars when WebGL is unavailable
 - `components/Wards.tsx`: the ward explorer (chips, sector filters, search, photos)
 - `components/Hero.tsx`: the cream hero and its entrance
+- `app/photos/page.tsx` + `components/Gallery.tsx`: every Drive photo, filterable by project type and ward (`/photos?type=roads&ward=Bende`)
+- `components/Films.tsx`: the documentaries, streamed from Google Drive once someone presses play
 - `components/Reveals.tsx`: scroll entrance animations, driven by `data-r` / `data-stagger` / `data-count` attributes
 - `app/globals.css`: the full design system (same stylesheet as the static site)
 

@@ -220,21 +220,23 @@ export function Footer() {
         <div className="foot__top">
           <div><p className="foot__big">Bende Continuity 2027<em>Maka Odinma Bende</em></p></div>
           <div>
-            <h3>On this page</h3>
+            <h3>Explore</h3>
             <ul>
-              <li><a className="link" href="#record">The record</a></li>
-              <li><a className="link" href="#wards">Projects in your ward</a></li>
-              <li><a className="link" href="#continuity">Why continuity</a></li>
-              <li><a className="link" href="#world">Bende to the world</a></li>
-              <li><a className="link" href="#honours">Honours</a></li>
+              <li><a className="link" href="/#record">The record</a></li>
+              <li><a className="link" href="/#wards">Projects in your ward</a></li>
+              <li><a className="link" href="/photos">Projects in photos</a></li>
+              <li><a className="link" href="/#films">Documentaries</a></li>
+              <li><a className="link" href="/#continuity">Why continuity</a></li>
+              <li><a className="link" href="/#world">Bende to the world</a></li>
+              <li><a className="link" href="/#honours">Honours</a></li>
             </ul>
           </div>
           <div>
             <h3>Take part</h3>
             <ul>
-              <li><a className="link" href="#join">Join the campaign</a></li>
-              <li><a className="link" href="#posters">Download posters</a></li>
-              <li><a className="link" href="#vote">How to vote</a></li>
+              <li><a className="link" href="/#join">Join the campaign</a></li>
+              <li><a className="link" href="/#posters">Download posters</a></li>
+              <li><a className="link" href="/#vote">How to vote</a></li>
               <li><a className="link" href="https://inecnigeria.org/" target="_blank" rel="noopener">INEC</a></li>
               {INSTAGRAM_URL && (
                 <li><a className="link link--ig" href={INSTAGRAM_URL} target="_blank" rel="noopener"><InstagramIcon />Follow on Instagram</a></li>

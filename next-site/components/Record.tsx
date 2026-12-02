@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useExplorer } from './ExplorerContext';
 import { ArrowRight } from './icons';
+import { photoCount, photosHref } from '@/lib/gallery';
 
 type Tile = {
   sector: string; cls: string; src: string; alt: string; sizes: string;
@@ -34,19 +35,30 @@ export default function Record() {
       <div className="wrap">
         <div className="sec__head">
           <div><h2 className="h2" id="record-title" data-r="mask">214 projects across Bende</h2></div>
-          <p className="lead muted" data-r="up">Each sector with photographs from the sites. Every tile opens the full list of projects in that sector.</p>
+          <div data-r="up">
+            <p className="lead muted">Each sector with photographs from the sites. Every tile opens the full list of projects in that sector, or its photographs.</p>
+            <p className="record__all"><a className="btn btn--crimson btn--sm" href={photosHref()}>See all {photoCount({})} project photos <ArrowRight /></a></p>
+          </div>
         </div>
         <div className="bento">
-          {TILES.map(t => (
-            <button key={t.sector} type="button" className={`tile ${t.cls}`} data-r="photo" onClick={() => openSector(t.sector)}>
-              <span className="tile__img"><Image src={`/assets/img/${t.src}`} alt={t.alt} fill sizes={t.sizes} /></span>
-              <span className="tile__body">
-                <span className="tile__top"><span className="tile__num">{t.num}</span><span className="tile__title">{t.title}</span></span>
-                <span className="tile__text">{t.text}</span>
-                {t.go && <span className="tile__go">{t.go} <ArrowRight /></span>}
-              </span>
-            </button>
-          ))}
+          {TILES.map(t => {
+            const n = photoCount({ type: t.sector });
+            return (
+              <div key={t.sector} className={`tile ${t.cls}`} data-r="photo">
+                <span className="tile__img"><Image src={`/assets/img/${t.src}`} alt={t.alt} fill sizes={t.sizes} /></span>
+                <span className="tile__body">
+                  <span className="tile__top"><span className="tile__num">{t.num}</span><span className="tile__title">{t.title}</span></span>
+                  <span className="tile__text">{t.text}</span>
+                  <span className="tile__links">
+                    <button type="button" className="tile__go tile__hit" onClick={() => openSector(t.sector)}>
+                      {t.go ? <>{t.go} <ArrowRight /></> : <span className="sr-only">See all {t.title.toLowerCase()} projects</span>}
+                    </button>
+                    {n >= 3 && <a className="tile__go tile__ph" href={photosHref({ type: t.sector })}>{n} photos <ArrowRight /></a>}
+                  </span>
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import Proof from '@/components/Proof';
 import Record from '@/components/Record';
 import Lights from '@/components/Lights';
 import Wards from '@/components/Wards';
+import Films from '@/components/Films';
 import { Continuity, Footer, Honours, Journey, Ticket, Voice, World } from '@/components/Sections';
 import Posters from '@/components/Posters';
 import Join from '@/components/Join';
@@ -21,6 +22,7 @@ export default function Home() {
         <Record />
         <Lights />
         <Wards />
+        <Films />
         <Continuity />
         <World />
         <Journey />

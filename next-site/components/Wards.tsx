@@ -3,7 +3,8 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useExplorer } from './ExplorerContext';
 import WardStage from './WardStage';
-import { ChevronLeft, ChevronRight, Search, SectorIcon } from './icons';
+import { ArrowRight, ChevronLeft, ChevronRight, Search, SectorIcon } from './icons';
+import { photoCount, photosHref } from '@/lib/gallery';
 import { PROJECTS, SECTOR_LABEL, SECTOR_ORDER, WARD_CHOICES, inScope, photosFor, scopeLabel, scopeLine, type Sector } from '@/lib/data';
 
 export default function Wards() {
@@ -81,6 +82,14 @@ export default function Wards() {
                   </button>
                 ))}
               </div>
+            )}
+
+            {scope !== 'wide' && photoCount({ ward: scope === 'all' ? '' : scope }) > 0 && (
+              <p className="shots__more">
+                <a className="link" href={photosHref({ ward: scope === 'all' ? '' : scope })}>
+                  See all {photoCount({ ward: scope === 'all' ? '' : scope })} photos {scope === 'all' ? 'from Bende' : `from ${scope}`} <ArrowRight />
+                </a>
+              </p>
             )}
 
             <div className="filters" role="group" aria-label="Filter by sector">
